@@ -9,11 +9,13 @@ on:
         default: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the tag and create the release
     outputs:
       version: ${{ steps.semrel.outputs.version }}
     steps:
@@ -41,7 +43,7 @@ jobs:
 
       - uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
         with:
-          enable-cache: true
+          enable-cache: false # a release never builds from a shared cache
       - run: uv sync --all-extras
       - run: uv run playwright install --with-deps chromium
       - run: uv run pytest
